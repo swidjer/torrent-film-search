@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #1a1a1a;
+  --bg-secondary: #242424;
+  --bg-tertiary: #2e2e2e;
+  --bg-card: #222222;
+  --bg-input: #2a2a2a;
+  --text-primary: #e8e0d4;
+  --text-secondary: #a89f91;
+  --text-muted: #6b6560;
+  --accent: #c4a882;
+  --accent-rgb: 196, 168, 130;
+  --accent-hover: #d4b892;
+  --accent-soft: rgba(196, 168, 130, 0.15);
+  --border: #3a3a3a;
+  --border-light: #444444;
+  --success: #7a9a6f;
+  --warning: #c4a35a;
+  --danger: #a06050;
+  --card-shadow: rgba(0, 0, 0, 0.3);
+}
+
+@theme inline {
+  --color-background: var(--bg-primary);
+  --color-foreground: var(--text-primary);
+  --color-primary: var(--accent);
+  --color-primary-hover: var(--accent-hover);
+  --color-card-bg: var(--bg-card);
+  --color-card-border: var(--border);
+  --color-input-bg: var(--bg-input);
+  --color-input-border: var(--border-light);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-playfair);
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+  @layer components {
+  .torrent-cell { padding: 8px 12px; }
+  .btn-primary {
+    @apply font-medium py-2.5 px-6 cursor-pointer rounded transition-all duration-200;
+    background: var(--accent);
+    color: #1a1a1a;
+    border: 1px solid var(--accent);
+  }
+
+  .btn-primary:hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+  }
+
+  .btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .btn-secondary {
+    @apply font-medium py-2.5 px-6 cursor-pointer rounded transition-all duration-200;
+    background: transparent;
+    color: var(--text-primary);
+    border: 1px solid var(--border-light);
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .input-search {
+    @apply w-full rounded px-4 py-3 transition-all duration-200;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+  }
+
+  .input-search::placeholder {
+    color: var(--text-muted);
+  }
+
+  .input-search:focus {
+    @apply outline-none;
+    border-color: var(--accent);
+  }
+
+  .card {
+    @apply rounded overflow-hidden transition-all duration-200;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+  }
+
+  .card:hover {
+    border-color: var(--border-light);
+  }
+
+  .torrent-row {
+    @apply grid grid-cols-12 gap-4 items-center py-3 px-4 border-b transition-colors;
+    border-color: var(--border);
+  }
+
+  .torrent-row:hover {
+    background: var(--bg-tertiary);
+  }
+
+  .torrent-header {
+    @apply grid grid-cols-12 gap-4 items-center py-2 px-4 border-b text-sm font-medium;
+    border-color: var(--border);
+    color: var(--text-muted);
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2 py-0.5 rounded text-xs font-medium;
+  }
+
+  .badge-source {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid rgba(196, 168, 130, 0.2);
+  }
+
+  .badge-seeders {
+    background: rgba(122, 154, 111, 0.15);
+    color: var(--success);
+    border: 1px solid rgba(122, 154, 111, 0.25);
+  }
+
+  .badge-leechers {
+    background: rgba(160, 96, 80, 0.15);
+    color: var(--danger);
+    border: 1px solid rgba(160, 96, 80, 0.25);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
